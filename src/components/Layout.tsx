@@ -18,7 +18,7 @@ const Layout: React.FC = () => {
     const isHomeActive = location.pathname === '/' && !location.hash;
     const isServicesActive = location.hash === '#servicos';
     const isBookingActive = location.hash === '#agendamento';
-    const isChatActive = location.pathname === '/chat';
+    // ❌ REMOVIDO: const isChatActive = location.pathname === '/chat';
 
     return (
         <div className="container-principal">
@@ -27,12 +27,12 @@ const Layout: React.FC = () => {
                     <div className="logo">Sofia <span>Unhas</span></div>
                     <ul className="side-links">
                         <li>
-                            <NavLink to="/" end className={({ isActive }) => isHomeActive ? 'active-link' : ''}>
+                            {/* ✅ CORRIGIDO: Removido parâmetro isActive não usado */}
+                            <NavLink to="/" end className={() => isHomeActive ? 'active-link' : ''}>
                                 <span className="material-icons">home</span>Início
                             </NavLink>
                         </li>
                         <li>
-                            {/* Using NavLink with state or just string to home with hash */}
                             <NavLink to="/#servicos" className={isServicesActive ? 'active-link' : ''}>
                                 <span className="material-icons">spa</span>Serviços
                             </NavLink>
