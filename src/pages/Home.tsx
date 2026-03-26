@@ -120,7 +120,7 @@ const Home: React.FC = () => {
         const servico = formData.get('servico') as string;
         const dataStr = `${selectedDay} de ${months[currMonth]} de ${currYear}`;
 
-        const telefoneUnhas = "5511939410052"; 
+        const telefoneUnhas = "5511999999999"; 
         const msg = `*Agendamento Sofia Unhas*\n NOME: ${nome}\n DATA: ${dataStr} às ${selectedTime}\n SERVIÇO: ${servico}`;
         window.open(`https://wa.me/${telefoneUnhas}?text=${encodeURIComponent(msg)}`, '_blank');
     };
